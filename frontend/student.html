@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | College ERP</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="student" data-required-role="STUDENT">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/images/logo.svg" alt="College ERP">
+        <div>
+          <strong>College ERP</strong>
+          <span>Student Portal</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="student-nav">
+        <a href="#/overview" data-route="overview" class="nav-link active">Overview</a>
+        <a href="#/profile" data-route="profile" class="nav-link">My Profile</a>
+        <a href="#/attendance" data-route="attendance" class="nav-link">Attendance</a>
+        <a href="#/fees" data-route="fees" class="nav-link">Fees</a>
+        <a href="#/payments" data-route="payments" class="nav-link">Payment History</a>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="topbar-title">
+          <h1 id="page-title">Overview</h1>
+          <p id="page-subtitle">Your academic and fee information</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-chip">
+            <span class="avatar" id="user-avatar">S</span>
+            <span>
+              <strong id="user-name">Student</strong>
+              <small id="user-role">STUDENT</small>
+            </span>
+          </div>
+          <button type="button" class="secondary-btn" id="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="content" id="view-root"></main>
+    </div>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="spinner"></div>
+    <p>Loading…</p>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

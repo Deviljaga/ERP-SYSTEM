@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | College ERP</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin" data-required-role="ADMIN">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/images/logo.svg" alt="College ERP">
+        <div>
+          <strong>College ERP</strong>
+          <span>Administration</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="admin-nav">
+        <a href="#/dashboard" data-route="dashboard" class="nav-link active">Dashboard</a>
+        <a href="#/programs" data-route="programs" class="nav-link">Programs</a>
+        <a href="#/departments" data-route="departments" class="nav-link">Departments</a>
+        <a href="#/semesters" data-route="semesters" class="nav-link">Semesters</a>
+        <a href="#/subjects" data-route="subjects" class="nav-link">Subjects</a>
+        <a href="#/faculty" data-route="faculty" class="nav-link">Faculty</a>
+        <a href="#/students" data-route="students" class="nav-link">Students</a>
+        <a href="#/attendance" data-route="attendance" class="nav-link">Attendance</a>
+        <a href="#/fees" data-route="fees" class="nav-link">Fees</a>
+        <a href="#/payments" data-route="payments" class="nav-link">Fee Payments</a>
+        <a href="#/faculty-accounts" data-route="faculty-accounts" class="nav-link">Faculty Accounts</a>
+        <a href="#/profile" data-route="profile" class="nav-link">Profile</a>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+        <div class="topbar-title">
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">Overview of academic operations</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="profile-chip" id="profile-chip">
+            <span class="avatar" id="user-avatar">A</span>
+            <span>
+              <strong id="user-name">Admin</strong>
+              <small id="user-role">ADMIN</small>
+            </span>
+          </div>
+          <button type="button" class="secondary-btn" id="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="content" id="view-root"></main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="confirm-root"></div>
+  <div id="loading-overlay" class="loading-overlay" hidden>
+    <div class="spinner"></div>
+    <p>Loading…</p>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
